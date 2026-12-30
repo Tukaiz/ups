@@ -53,6 +53,9 @@ module Ups
             Package: rate_request.packages.map { |pkg| package_hash(pkg) },
             Service: {
               Code: rate_request.service_code || "03"
+            },
+            DeliveryTimeInformation: {
+              PackageBillType: '03'
             }
           }
         }
