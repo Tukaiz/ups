@@ -9,7 +9,7 @@ module Ups
     end
 
     def get_rates(rate_request)
-      endpoint = "/api/rating/v2409/Shop"
+      endpoint = "/api/rating/v2409/Shoptimeintransit"
       payload = build_rate_payload(rate_request)
       payload.deep_merge!(negotiated_rates_json) if negotiated_rates
       response = client.post(endpoint, body: payload)
