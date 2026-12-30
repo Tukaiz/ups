@@ -136,9 +136,6 @@ module Ups
 
     def parse_rate_response(response)
       rates = []
-      puts '********************************'
-      puts response.inspect
-      puts '********************************'
 
       if response['RateResponse'] && response['RateResponse']['RatedShipment']
         rated_shipments = response['RateResponse']['RatedShipment']
@@ -149,7 +146,7 @@ module Ups
             service_name: get_service_name(shipment['Service']['Code']),
             total: get_rate_value(shipment),
             currency: shipment.dig('TotalCharges', 'CurrencyCode'),
-            transit_time: shipment['GuaranteedDelivery'] ? shipment['GuaranteedDelivery']['BusinessDaysInTransit'] : nil
+            transit_time: shipment.dig('TimeInTransit', 'ServiceSummary', 'EstimatedArrival', 'BusinessDaysInTransit')
           }
         end
       end
