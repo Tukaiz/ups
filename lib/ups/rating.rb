@@ -136,6 +136,9 @@ module Ups
 
     def parse_rate_response(response)
       rates = []
+      puts '********************************'
+      puts response.inspect
+      puts '********************************'
 
       if response['RateResponse'] && response['RateResponse']['RatedShipment']
         rated_shipments = response['RateResponse']['RatedShipment']
