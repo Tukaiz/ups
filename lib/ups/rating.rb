@@ -9,7 +9,7 @@ module Ups
     end
 
     def get_rates(rate_request)
-      endpoint = "/api/rating/v2409/Shop"
+      endpoint = "/api/rating/v2409/Shoptimeintransit"
       payload = build_rate_payload(rate_request)
       payload.deep_merge!(negotiated_rates_json) if negotiated_rates
       response = client.post(endpoint, body: payload)
@@ -53,6 +53,9 @@ module Ups
             Package: rate_request.packages.map { |pkg| package_hash(pkg) },
             Service: {
               Code: rate_request.service_code || "03"
+            },
+            DeliveryTimeInformation: {
+              PackageBillType: '03'
             }
           }
         }
@@ -143,7 +146,7 @@ module Ups
             service_name: get_service_name(shipment['Service']['Code']),
             total: get_rate_value(shipment),
             currency: shipment.dig('TotalCharges', 'CurrencyCode'),
-            transit_time: shipment['GuaranteedDelivery'] ? shipment['GuaranteedDelivery']['BusinessDaysInTransit'] : nil
+            transit_time: shipment.dig('TimeInTransit', 'ServiceSummary', 'EstimatedArrival', 'BusinessDaysInTransit')
           }
         end
       end
